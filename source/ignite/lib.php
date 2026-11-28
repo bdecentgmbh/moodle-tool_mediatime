@@ -35,10 +35,10 @@ require_once("$CFG->libdir/resourcelib.php");
  * @param string $filearea file area
  * @param array $args extra arguments
  * @param bool $forcedownload whether or not force download
- * @param array $options additional options affecting the file serving
+ * @param null|array $options additional options affecting the file serving
  * @return bool false if the file was not found, just send the file otherwise and do not return anything
  */
-function mediatimesrc_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+function mediatimesrc_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, ?array $options = []) {
     global $DB;
 
     if (
