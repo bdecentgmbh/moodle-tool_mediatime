@@ -51,6 +51,9 @@ function mediatimesrc_ignite_pluginfile($course, $cm, $context, $filearea, $args
         return false;
     }
 
+    require_login($course, null, $cm);
+    require_capability('tool/mediatime:view', $context);
+
     if (
         in_array($filearea, [
             'chapters',

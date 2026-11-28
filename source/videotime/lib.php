@@ -49,6 +49,9 @@ function mediatimesrc_videotime_pluginfile($course, $cm, $context, $filearea, $a
         return false;
     }
 
+    require_login($course, null, $cm);
+    require_capability('tool/mediatime:view', $context);
+
     if (
         in_array($filearea, [
         'posterimage',
