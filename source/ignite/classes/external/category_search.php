@@ -79,7 +79,7 @@ class category_search extends external_api {
                 'slug' => $category->slug,
                 'title' => $category->title,
             ];
-        }, $categories->docs);
+        }, $categories->docs ?? []);
     }
 
     /**

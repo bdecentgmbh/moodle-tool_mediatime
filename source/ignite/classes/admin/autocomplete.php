@@ -59,7 +59,7 @@ class autocomplete extends \core_admin\local\settings\autocomplete {
     public function output_html($data, $query = '') {
         global $OUTPUT;
 
-        $default = $this->get_defaultsetting();
+        $default = explode(',', $this->get_defaultsetting());
         if (empty($default)) {
             $default = [];
         }
@@ -113,7 +113,7 @@ class autocomplete extends \core_admin\local\settings\autocomplete {
     }
 
     #[\Override]
-    public function get_defaultsetting(): array {
-        return [];
+    public function get_defaultsetting(): string {
+        return '';
     }
 }
