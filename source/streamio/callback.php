@@ -26,12 +26,16 @@ require_once('../../../../../config.php');
 
 $relativepath = get_file_argument();
 $args = explode('/', trim($relativepath, '/'));
-$record = $DB->get_record('tool_mediatime', ['id' => $args[0]]);
+$record = $DB->get_record('tool_mediatime', [
+    'id' => clean_param($args[0], PARAM_INT),
+    'source' => 'streamio',
+], '*', MUST_EXIST);
 $content = json_decode($record->content);
 $content->post = $_POST;
-$videoid = json_decode(array_keys($_POST)[0])->video_id;
-$api = new \mediatimesrc_streamio\api();
-$video = $api->request("/videos/$videoid");
-$record->content = json_encode($video);
-$DB->update_record('tool_mediatime', $record);
+if (empty($content->id) && $videoid = clean_param(json_decode(array_keys($_POST)[0])->video_id, PARAM_ALPHANUM)) {
+    $api = new \mediatimesrc_streamio\api();
+    $video = $api->request("/videos/$videoid");
+    $record->content = json_encode($video);
+    $DB->update_record('tool_mediatime', $record);
+}
 require_login(null, true);
