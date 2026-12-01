@@ -49,8 +49,8 @@ function tool_mediatime_pluginfile($course, $cm, $context, $filearea, $args, $fo
         return false;
     }
 
-    require_login();
-    require_capability('tool/mediatime:view');
+    require_login($course, null, $cm);
+    require_capability('tool/mediatime:view', $context);
 
     if (
         in_array($filearea, [
