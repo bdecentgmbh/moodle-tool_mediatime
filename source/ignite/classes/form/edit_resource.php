@@ -194,7 +194,7 @@ class edit_resource extends \tool_mediatime\form\edit_resource {
 
         if (
             has_capability('mediatimesrc/ignite:manage', \context_system::instance())
-            || !empty(get_config('mediatimesrc_ignite', 'categories'))
+            || empty(get_config('mediatimesrc_ignite', 'hidefrozencategories'))
         ) {
             $mform->addElement('autocomplete', 'categories', get_string('categories', 'mediatimesrc_ignite'), $categories ?? [], [
                 'ajax' => 'mediatimesrc_ignite/category_datasource',
@@ -219,7 +219,6 @@ class edit_resource extends \tool_mediatime\form\edit_resource {
             (!empty($this->record) && empty($this->record->sync))
             || !has_capability('mediatimesrc/ignite:upload', $this->context)
         ) {
-            $mform->hardFreeze('categories');
             $mform->hardFreeze('ignitetags');
         }
         if (
