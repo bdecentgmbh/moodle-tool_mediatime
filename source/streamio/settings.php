@@ -34,7 +34,7 @@ if ($hassiteconfig) {
             '',
             PARAM_ALPHANUMEXT
         ));
-        $settings->add(new admin_setting_configtext(
+        $settings->add(new admin_setting_configpasswordunmask(
             'mediatimesrc_streamio/password',
             new lang_string('password', 'mediatimesrc_streamio'),
             new lang_string('password_help', 'mediatimesrc_streamio'),

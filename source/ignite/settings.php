@@ -31,37 +31,37 @@ use mediatimesrc_ignite\form\edit_resource;
 
 if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
-        $settings->add(new admin_setting_configtext(
+        $settings->add(new admin_setting_configpasswordunmask(
             'mediatimesrc_ignite/apikey',
             new lang_string('apikey', 'mediatimesrc_ignite'),
             new lang_string('apikey_help', 'mediatimesrc_ignite'),
             '',
             PARAM_ALPHANUMEXT
         ));
-    }
 
-    $categories = explode(',', get_config('mediatimesrc_ignite', 'categories'));
-    try {
-        $choices = api::categories_menu($categories);
-    } catch (Exception $e) {
-        $choices = [];
+        $categories = explode(',', get_config('mediatimesrc_ignite', 'categories'));
+        try {
+            $choices = api::categories_menu($categories);
+        } catch (Exception $e) {
+            $choices = [];
+        }
+        $attributes = [
+            'manageurl' => '',
+            'ajax' => 'mediatimesrc_ignite/category_datasource',
+            'multiple' => true,
+            'delimiter' => ',',
+            'tags' => true,
+        ];
+        $settings->add(new autocomplete(
+            'mediatimesrc_ignite/categories',
+            new lang_string('defaultcategories', 'mediatimesrc_ignite'),
+            new lang_string('defaultcategories_desc', 'mediatimesrc_ignite'),
+            '',
+            $choices,
+            $attributes,
+            ''
+        ));
     }
-    $attributes = [
-        'manageurl' => '',
-        'ajax' => 'mediatimesrc_ignite/category_datasource',
-        'multiple' => true,
-        'delimiter' => ',',
-        'tags' => true,
-    ];
-    $settings->add(new autocomplete(
-        'mediatimesrc_ignite/categories',
-        new lang_string('defaultcategories', 'mediatimesrc_ignite'),
-        new lang_string('defaultcategories_desc', 'mediatimesrc_ignite'),
-        '',
-        $choices,
-        $attributes,
-        ''
-    ));
 
     $languages = [
         '' => get_string('none'),

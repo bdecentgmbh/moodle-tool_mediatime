@@ -46,9 +46,9 @@ class delete_uploads extends \core\task\scheduled_task {
               WHERE component = 'mediatimesrc_streamio'
                     AND filearea = 'videofile'
            GROUP BY contextid
-           ORDER BY MIN(timecreated)
-              LIMIT 100"
+           ORDER BY MIN(timecreated)"
         ));
+        $contextids = array_slice($contextids, 0, 100);
         $fs = get_file_storage();
         $clock = \core\di::get(\core\clock::class);
         foreach ($contextids as $contextid) {

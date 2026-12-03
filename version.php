@@ -29,7 +29,7 @@ $plugin->release = '1.1.2';
 $plugin->version = 2026060600;
 $plugin->requires = 2024100700;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->subported = [405, 502];
+$plugin->supported = [405, 503];
 $plugin->dependencies = [
     'mod_videotime' => 2023011200,
 ];

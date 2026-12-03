@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
-        $settings->add(new admin_setting_configtext(
+        $settings->add(new admin_setting_configpasswordunmask(
             'mediatimesrc_vimeo/apikey',
             new lang_string('apikey', 'mediatimesrc_vimeo'),
             new lang_string('apikey_help', 'mediatimesrc_vimeo'),
