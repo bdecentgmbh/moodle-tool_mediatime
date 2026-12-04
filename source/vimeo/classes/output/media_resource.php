@@ -69,9 +69,19 @@ class media_resource implements renderable, templatable {
 
         $content = json_decode($this->record->content);
 
-        $editurl = new moodle_url('/admin/tool/mediatime/index.php', ['edit' => $this->record->id]);
-        $moveurl = new moodle_url('/admin/tool/mediatime/index.php', ['action' => 'move', 'id' => $this->record->id]);
-        $removeurl = new moodle_url('/admin/tool/mediatime/index.php', ['delete' => $this->record->id]);
+        $editurl = new moodle_url('/admin/tool/mediatime/index.php', [
+            'edit' => $this->record->id,
+            'sesskey' => sesskey(),
+        ]);
+        $moveurl = new moodle_url('/admin/tool/mediatime/index.php', [
+            'action' => 'move',
+            'id' => $this->record->id,
+            'sesskey' => sesskey(),
+        ]);
+        $removeurl = new moodle_url('/admin/tool/mediatime/index.php', [
+            'delete' => $this->record->id,
+            'sesskey' => sesskey(),
+        ]);
 
         $video = new video($content);
         return [

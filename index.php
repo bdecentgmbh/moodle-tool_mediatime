@@ -52,11 +52,13 @@ if ($contextid == SYSCONTEXTID) {
     $context = context_system::instance();
 } else {
     $context = context::instance_by_id($contextid);
+    require_capability('tool/mediatime:view', $context);
     $PAGE->set_context($context);
     if ($context->contextlevel == CONTEXT_COURSECAT) {
         $coursecat = core_course_category::get($context->instanceid);
         $PAGE->set_category_by_id($coursecat->id);
         $PAGE->set_heading($coursecat->name);
+        require_login();
     } else {
         $course = get_course($context->instanceid);
         $PAGE->set_heading($course->fullname);
@@ -74,6 +76,11 @@ if (!empty($id) && empty($record)) {
     echo \core\notification::error(get_string('resourcemissing', 'tool_mediatime'));
     echo $OUTPUT->footer();
     die();
+}
+
+if ($delete || $edit) {
+    require_sesskey();
+    require_capability('tool/mediatime:manage', $context);
 }
 
 $manager = new media_manager($source, $record);

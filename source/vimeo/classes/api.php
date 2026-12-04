@@ -109,6 +109,9 @@ class api {
                 'headers' => $headers,
             ];
         }
+        if (!preg_match('~^(/[A-Za-z0-9/_\-]*)?$~', $endpoint)) {
+            throw new \coding_exception('Invalid Vimeo endpoint');
+        }
         try {
             if (empty($params) || $method != 'GET') {
                 $response = $this->client->request($method, "https://api.vimeo.com$endpoint", $options);

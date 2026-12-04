@@ -232,9 +232,19 @@ class media_manager implements renderable, templatable {
         foreach ($this->media as $record) {
             $resource = new output\media_resource($record);
             $url = new moodle_url('/admin/tool/mediatime/index.php', ['id' => $record->id]);
-            $editurl = new moodle_url('/admin/tool/mediatime/index.php', ['edit' => $record->id]);
-            $removeurl = new moodle_url('/admin/tool/mediatime/index.php', ['delete' => $record->id]);
-            $moveurl = new moodle_url('/admin/tool/mediatime/index.php', ['id' => $record->id, 'action' => 'move']);
+            $editurl = new moodle_url('/admin/tool/mediatime/index.php', [
+                'edit' => $record->id,
+                'sesskey' => sesskey(),
+            ]);
+            $removeurl = new moodle_url('/admin/tool/mediatime/index.php', [
+                'delete' => $record->id,
+                'sesskey' => sesskey(),
+            ]);
+            $moveurl = new moodle_url('/admin/tool/mediatime/index.php', [
+                'action' => 'move',
+                'id' => $record->id,
+                'sesskey' => sesskey(),
+            ]);
             $media[] = [
                 'canedit' => has_capability('tool/mediatime:manage', $this->context)
                     || component_callback("mediatimesrc_$record->source", 'can_manage', [$this->context], false)
