@@ -340,8 +340,8 @@ class media_manager implements renderable, templatable {
             foreach ($courses as $course) {
                 $contextids[] = \context_course::instance($course->id)->id;
             }
-            if (has_capability('tool/mediatime:view', \system_context::instance())) {
-                $contextids[] = \context_system::instance();
+            if (has_capability('tool/mediatime:view', \context_system::instance())) {
+                $contextids[] = \context_system::instance()->id;
             }
             if (empty($contextids)) {
                 return $DB->get_recordset('tool_mediatime', ['id' => 0]);
