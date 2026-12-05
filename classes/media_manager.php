@@ -121,6 +121,7 @@ class media_manager implements renderable, templatable {
             } else if ($this->form->is_submitted()) {
                 $data = $this->form->get_data();
                 $contextid = $this->record->contextid;
+                require_capability('tool/mediatime:manage', $this->context);
                 if ($data->contextlevel == CONTEXT_SYSTEM) {
                     $this->record->contextid = SYSCONTEXTID;
                     $this->record->groupid = 0;
@@ -138,6 +139,7 @@ class media_manager implements renderable, templatable {
                     }
                     $this->record->contextid = $context->id;
                 }
+                require_capability('tool/mediatime:manage', \context::instance_by_id($contextid));
                 $DB->update_record('tool_mediatime', $this->record);
                 $hook = new \tool_mediatime\hook\after_resource_moved($this->record, $contextid);
 

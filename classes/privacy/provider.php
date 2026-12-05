@@ -109,7 +109,7 @@ class provider implements
                  WHERE contextid = :contextid";
 
         $params = [
-            'contetxtid' => $context->id,
+            'contetextid' => $context->id,
         ];
 
         $userlist->add_from_sql('usermodified', $sql, $params);

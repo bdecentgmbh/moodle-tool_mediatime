@@ -421,9 +421,11 @@ class manager implements renderable, templatable {
                 if (empty($data->title)) {
                     $data->title = $data->name;
                 }
+                $nonce = uniqid();
                 $data->content = json_encode([
                     'name' => $data->name,
                     'title' => $data->name,
+                    'nonce' => $nonce,
                 ]);
                 $data->id = $DB->insert_record('tool_mediatime', $data);
 
@@ -450,6 +452,7 @@ class manager implements renderable, templatable {
                     $file->get_filename()
                 );
                 $callback = new moodle_url("/admin/tool/mediatime/source/streamio/callback.php/$data->id", [
+                    'nonce' => $nonce,
                 ]);
 
                 $api = new api();
