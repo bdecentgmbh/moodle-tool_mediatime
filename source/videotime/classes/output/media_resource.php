@@ -116,9 +116,9 @@ class media_resource implements renderable, templatable {
             'libraryhome' => new moodle_url('/admin/tool/mediatime/index.php', ['contextid' => $this->record->contextid]),
             'viewlibrary' => has_capability('tool/mediatime:view', $this->context),
             'name' => $this->record->name,
-            'editurl' => $editurl->out(),
+            'editurl' => $editurl->out(false),
             'moveurl' => $moveurl->out(false),
-            'removeurl' => $removeurl->out(),
+            'removeurl' => $removeurl->out(false),
             'resource' => json_decode($this->record->content),
             'video' => $output->render_from_template('mediatimesrc_videotime/video', $content),
         ];

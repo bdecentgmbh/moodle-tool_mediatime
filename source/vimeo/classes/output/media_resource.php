@@ -86,13 +86,13 @@ class media_resource implements renderable, templatable {
         $video = new video($content);
         return [
             'canedit' => has_capability('tool/mediatime:manage', $this->context) || ($USER->id == $this->record->usermodified),
-            'editurl' => $editurl->out(),
+            'editurl' => $editurl->out(false),
             'id' => $this->record->id,
             'libraryhome' => new moodle_url('/admin/tool/mediatime/index.php', ['contextid' => $this->record->contextid]),
             'viewlibrary' => has_capability('tool/mediatime:view', $this->context),
             'name' => $this->record->name,
             'moveurl' => $moveurl->out(false),
-            'removeurl' => $removeurl->out(),
+            'removeurl' => $removeurl->out(false),
             'resource' => $content,
             'video' => $output->render($video),
         ];

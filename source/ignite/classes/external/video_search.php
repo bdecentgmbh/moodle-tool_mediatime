@@ -89,7 +89,7 @@ class video_search extends external_api {
         $videos = [];
         foreach ($resources as $resource) {
             $content = json_decode($resource->content);
-            if (empty($query) || strpos($query, $content->title) !== false) {
+            if (empty($query) || strpos($content->title, $query) !== false) {
                 $videos[$content->id] = ['name' => $content->title, 'uri' => $content->id];
             }
         }

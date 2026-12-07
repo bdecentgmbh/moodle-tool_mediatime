@@ -108,7 +108,7 @@ class update_videos extends \core\task\scheduled_task {
             set_config('lasttime', $lasttime, 'mediatimesrc_ignite');
 
             $transaction->allow_commit();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $transaction->rollback($e);
         }
     }
