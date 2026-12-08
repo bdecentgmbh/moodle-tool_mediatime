@@ -58,13 +58,19 @@ class delete_resource extends \tool_mediatime\form\delete_resource {
         $mform->addElement('hidden', 'delete');
         $mform->setType('delete', PARAM_INT);
 
-        $action = [
-            $mform->createElement('radio', 'action', '', get_string('keepstreamiofiles', 'mediatimesrc_streamio'), 1, []),
-            $mform->createElement('radio', 'action', '', get_string('removestreamiofiles', 'mediatimesrc_streamio'), 2, []),
-        ];
-        $mform->addGroup($action, 'streamiofileaction', get_string('streamiofileaction', 'mediatimesrc_streamio'), [' '], false);
+        if (has_capability('mediatimesrc/streamio:upload', context_system::instance())) {
+            $action = [
+                $mform->createElement('radio', 'action', '', get_string('keepstreamiofiles', 'mediatimesrc_streamio'), 1, []),
+                $mform->createElement('radio', 'action', '', get_string('removestreamiofiles', 'mediatimesrc_streamio'), 2, []),
+            ];
+            $mform->addGroup($action, 'streamiofileaction', get_string('streamiofileaction', 'mediatimesrc_streamio'), [' '], false);
+            $mform->setType('action', PARAM_INT);
+            $mform->addHelpButton('streamiofileaction', 'streamiofileaction', 'mediatimesrc_streamio');
+        } else {
+            $mform->addElement('hidden', 'action', 1);
+        }
         $mform->setType('action', PARAM_INT);
-        $mform->addHelpButton('streamiofileaction', 'streamiofileaction', 'mediatimesrc_streamio');
+
         $mform->setDefault('action', 1);
 
         $this->add_action_buttons(true, get_string('delete'));

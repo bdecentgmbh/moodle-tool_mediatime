@@ -61,14 +61,18 @@ class delete_resource extends \tool_mediatime\form\delete_resource {
         $mform->addElement('hidden', 'delete');
         $mform->setType('delete', PARAM_INT);
 
-        $action = [
-            $mform->createElement('radio', 'action', '', get_string('keepvimeofiles', 'mediatimesrc_vimeo'), 1, []),
-            $mform->createElement('radio', 'action', '', get_string('removevimeofiles', 'mediatimesrc_vimeo'), 2, []),
-        ];
-        $mform->addGroup($action, 'vimeofileaction', get_string('vimeofileaction', 'mediatimesrc_vimeo'), [' '], false);
+        if (has_capability('mediatimesrc/vimeo:upload', context_system::instance())) {
+            $action = [
+                $mform->createElement('radio', 'action', '', get_string('keepvimeofiles', 'mediatimesrc_vimeo'), 1, []),
+                $mform->createElement('radio', 'action', '', get_string('removevimeofiles', 'mediatimesrc_vimeo'), 2, []),
+            ];
+            $mform->addGroup($action, 'vimeofileaction', get_string('vimeofileaction', 'mediatimesrc_vimeo'), [' '], false);
+            $mform->setDefault('action', 1);
+            $mform->addHelpButton('vimeofileaction', 'vimeofileaction', 'mediatimesrc_vimeo');
+        } else {
+            $mform->addElement('hidden', 'action', 1);
+        }
         $mform->setType('action', PARAM_INT);
-        $mform->setDefault('action', 1);
-        $mform->addHelpButton('vimeofileaction', 'vimeofileaction', 'mediatimesrc_vimeo');
 
         $this->add_action_buttons(true, get_string('delete'));
     }

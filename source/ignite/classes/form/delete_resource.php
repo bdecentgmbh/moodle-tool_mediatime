@@ -58,7 +58,13 @@ class delete_resource extends \tool_mediatime\form\delete_resource {
         $mform->addElement('hidden', 'delete');
         $mform->setType('delete', PARAM_INT);
 
-        if (has_capability('mediatimesrc/ignite:upload', context_system::instance())) {
+        if (
+            has_capability('mediatimesrc/ignite:upload', context_system::instance())
+            || (
+                !empty($this->_customdata['sync'])
+                && has_capability('mediatimesrc/ignite:upload', \context::instance_by_id($this->_customdata['contextid']))
+            )
+        ) {
             $action = [
                 $mform->createElement('radio', 'action', '', get_string('keepignitefiles', 'mediatimesrc_ignite'), 1, []),
                 $mform->createElement('radio', 'action', '', get_string('removeignitefiles', 'mediatimesrc_ignite'), 2, []),

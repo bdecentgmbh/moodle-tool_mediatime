@@ -81,6 +81,9 @@ if (!empty($id) && empty($record)) {
 if ($delete || $edit) {
     require_sesskey();
     require_capability('tool/mediatime:manage', $context);
+    if (!empty($record) && $record->contextid != $context->id) {
+        throw new moodle_exception('invalidcontext');
+    }
 }
 
 $manager = new media_manager($source, $record);

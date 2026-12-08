@@ -77,6 +77,8 @@ class manager implements renderable, templatable {
         if ($delete = optional_param('delete', null, PARAM_INT)) {
             $this->form = new form\delete_resource((new moodle_url('/admin/tool/mediatime', [
                 'contextid' => optional_param('contextid', $this->record->contextid, PARAM_INT),
+                'name' => s($this->record->name),
+                'sync' => !empty($this->record->sync),
             ]))->out(), (array)$this->record, 'GET');
             require_capability('tool/mediatime:manage', $this->context);
             $this->form->set_data([
@@ -118,7 +120,13 @@ class manager implements renderable, templatable {
             optional_param('delete', null, PARAM_INT)
             && ($data = $this->form->get_data())
         ) {
-            $this->delete_resource($data->action == 2);
+            $this->delete_resource(
+                ($data->action == 2)
+                && (
+                    has_capability('mediatimesrc/ignite:upload', context_system::instance())
+                    || !empty($this->record->sync)
+                )
+            );
 
             $redirect = new moodle_url('/admin/tool/mediatime/index.php', ['contextid' => $this->context->id]);
             redirect($redirect);
