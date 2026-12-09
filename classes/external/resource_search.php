@@ -61,14 +61,27 @@ class resource_search extends external_api {
 
         $context = \core\context\system::instance();
         self::validate_context($context);
+        require_login();
 
         $rs = media_manager::search(['query' => $query]);
         $options = [];
         foreach ($rs as $record) {
-            $options[$record->id] = [
-               'id' => $record->id,
-               'name' => $record->name,
-            ];
+            $context = context::instance_by_id($record->contextid);
+            if (
+                has_capability('tool/mediatime:view', $context)
+                && (
+                    empty($record->groupid)
+                    || has_capability('moodle/site:accessallgroups', $context)
+                    || ($context->contextlevel > CONTEXT_COURSE)
+                    || (groups_get_groupmode($context->get_course()) != SEPARATEGROUPS)
+                    || groups_is_member($data->groupid)
+                )
+            ) {
+                $options[$record->id] = [
+                   'id' => $record->id,
+                   'name' => $record->name,
+                ];
+            }
         }
         $rs->close();
 

@@ -165,7 +165,10 @@ class manager implements renderable, templatable {
             optional_param('delete', null, PARAM_INT)
             && ($data = $this->form->get_data())
         ) {
-            $this->delete_resource(($data->action == 2) && has_capability('mediatimesrc/streamio:upload', context_system::instance()));
+            $this->delete_resource(
+                ($data->action == 2)
+                && has_capability('mediatimesrc/streamio:upload', context_system::instance())
+            );
 
             $redirect = new moodle_url('/admin/tool/mediatime/index.php', ['contextid' => $this->context->id]);
             redirect($redirect);

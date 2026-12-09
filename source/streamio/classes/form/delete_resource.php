@@ -63,7 +63,13 @@ class delete_resource extends \tool_mediatime\form\delete_resource {
                 $mform->createElement('radio', 'action', '', get_string('keepstreamiofiles', 'mediatimesrc_streamio'), 1, []),
                 $mform->createElement('radio', 'action', '', get_string('removestreamiofiles', 'mediatimesrc_streamio'), 2, []),
             ];
-            $mform->addGroup($action, 'streamiofileaction', get_string('streamiofileaction', 'mediatimesrc_streamio'), [' '], false);
+            $mform->addGroup(
+                $action,
+                'streamiofileaction',
+                get_string('streamiofileaction', 'mediatimesrc_streamio'),
+                [' '],
+                false
+            );
             $mform->setType('action', PARAM_INT);
             $mform->addHelpButton('streamiofileaction', 'streamiofileaction', 'mediatimesrc_streamio');
         } else {
