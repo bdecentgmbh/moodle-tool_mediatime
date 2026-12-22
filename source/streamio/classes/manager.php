@@ -324,7 +324,7 @@ class manager implements renderable, templatable {
 
         $fs = get_file_storage();
 
-        foreach ($fs->get_area_files($this->context->id, 'mediatimesrc_videotime', 'm3u8') as $file) {
+        foreach ($fs->get_area_files($this->context->id, 'mediatimesrc_streamio', 'm3u8') as $file) {
             $file->delete();
         }
 

@@ -152,5 +152,13 @@ function tool_mediatime_pre_course_category_delete(stdClass $category) {
     global $DB;
 
     $context = \context_coursecat::instance($category->id);
-    $DB->delete_records('tool_mediatime', ['contextid' => $context->id]);
+    foreach ($DB->get_records('tool_mediatime', ['contextid' => $context->id]) as $record) {
+        $classname = "\\mediatimesrc_$record->source\\manager";
+        try {
+            $resource = new $classname($record);
+            $resource->delete_resource();
+        } catch (\moodle_exception $e) {
+            debugging($e->getMessage());
+        }
+    }
 }

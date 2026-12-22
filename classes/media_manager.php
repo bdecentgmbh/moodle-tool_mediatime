@@ -447,8 +447,12 @@ class media_manager implements renderable, templatable {
         $records = $DB->get_records('tool_mediatime', ['contextid' => $context->id]);
         foreach ($records as $record) {
             $classname = "\\mediatimesrc_$record->source\\manager";
-            $resource = new $classname($record);
-            $resource->delete_resource();
+            try {
+                $resource = new $classname($record);
+                $resource->delete_resource();
+            } catch (\moodle_exception $e) {
+                debugging($e->getMessage());
+            }
         }
     }
 }
