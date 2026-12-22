@@ -224,6 +224,7 @@ class edit_resource extends \tool_mediatime\form\edit_resource {
         if (
             !has_capability('mediatimesrc/ignite:manage', \context_system::instance())
             && !empty(get_config('mediatimesrc_ignite', 'categories'))
+            && $mform->elementExists('categories')
         ) {
             $mform->hardFreeze('categories');
         }

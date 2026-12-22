@@ -89,7 +89,10 @@ class api {
      */
     public function put_file($fullpath, $data) {
         $params = [
-            'categories' => $data->categories ?? [],
+            'categories' => $data->categories ?? array_filter(explode(
+                ',',
+                (string) get_config('mediatimesrc_ignite', 'categories')
+            )),
             'description' => $data->description,
             'title' => $data->title ?: $data->name,
             'visibility' => 'public',
