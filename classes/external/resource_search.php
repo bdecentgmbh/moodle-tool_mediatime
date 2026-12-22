@@ -74,7 +74,7 @@ class resource_search extends external_api {
                     || has_capability('moodle/site:accessallgroups', $context)
                     || ($context->contextlevel > CONTEXT_COURSE)
                     || (groups_get_groupmode($context->get_course()) != SEPARATEGROUPS)
-                    || groups_is_member($data->groupid)
+                    || groups_is_member($record->groupid)
                 )
             ) {
                 $options[$record->id] = [

@@ -34,7 +34,6 @@ $capabilities = [
         'archetypes' => [
             'coursecreator' => CAP_ALLOW,
         ],
-        'clonepermissionsfrom' => 'moodle/blog:create',
     ],
 
     'tool/mediatime:manage' => [
@@ -44,7 +43,6 @@ $capabilities = [
         'archetypes' => [
             'coursecreator' => CAP_ALLOW,
         ],
-        'clonepermissionsfrom' => 'moodle/blog:manageentries',
     ],
 
     'tool/mediatime:view' => [
@@ -53,6 +51,5 @@ $capabilities = [
         'archetypes' => [
             'coursecreator' => CAP_ALLOW,
         ],
-        'clonepermissionsfrom' => 'moodle/blog:manageentries',
     ],
 ];

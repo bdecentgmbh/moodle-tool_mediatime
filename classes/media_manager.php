@@ -335,6 +335,13 @@ class media_manager implements renderable, templatable {
                 && ($groupmode = groups_get_course_groupmode($course))
                 && $group = optional_param('group', groups_get_course_group($course), PARAM_INT)
             ) {
+                if (
+                    ($groupmode == SEPARATEGROUPS)
+                    &&  !has_capability('moodle/site:accessallgroups', $context)
+                    && !groups_is_member($group)
+                ) {
+                    $group = 0;
+                }
                 $sql .= ' AND (groupid = :groupid OR groupid = 0)';
                 $params['groupid'] = $group;
             }

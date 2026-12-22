@@ -52,9 +52,12 @@ const processResults = (selector, results) => {
  * @param {Function} callback A callback function receiving an array of results.
  */
 const transport = async(selector, query, callback) => {
+    const form = document.querySelector(selector).closest('form');
+    const data = new FormData(form);
     const videos = await Ajax.call([{
         methodname: 'mediatimesrc_ignite_tag_search',
         args: {
+            contextid: data.get('contextid'),
             query: query
         },
         fail: Notification.exception

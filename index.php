@@ -52,7 +52,6 @@ if ($contextid == SYSCONTEXTID) {
     $context = context_system::instance();
 } else {
     $context = context::instance_by_id($contextid);
-    require_capability('tool/mediatime:view', $context);
     $PAGE->set_context($context);
     if ($context->contextlevel == CONTEXT_COURSECAT) {
         $coursecat = core_course_category::get($context->instanceid);
@@ -65,6 +64,7 @@ if ($contextid == SYSCONTEXTID) {
         $PAGE->set_course($course);
         require_course_login($course);
     }
+    require_capability('tool/mediatime:view', $context);
     $PAGE->set_pagelayout('standard');
 
     $PAGE->set_title(get_string('pluginname', 'tool_mediatime'));

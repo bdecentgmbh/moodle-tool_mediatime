@@ -41,6 +41,7 @@ class tag_search extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters(
             [
+                'contextid' => new external_value(PARAM_INT, 'Context id'),
                 'query' => new external_value(PARAM_TEXT, 'Query string for tag name'),
             ]
         );
@@ -49,22 +50,27 @@ class tag_search extends external_api {
     /**
      * Get tag list
      *
+     * @param int $contextid Context id
      * @param int $query Query
      * @return array
      */
-    public static function execute($query): array {
+    public static function execute($contextid, $query): array {
         global $DB, $USER;
 
         $params = self::validate_parameters(self::execute_parameters(), [
+            'contextid' => $contextid,
             'query' => $query,
         ]);
 
-        $context = \context_system::instance();
+        $context = \context::instance_by_id($params['contextid']);
         self::validate_context($context);
+        if (empty(\core_course_category::search_courses([], [], ['tool/mediatime:manage']))) {
+            require_capability('mediatimesrc/ignite:manage', $context);
+        }
 
         $api = new api();
 
-        $tags = $api->request("/tags?sortBy=title&limit=25&where[title][like]=" . $params['query'], [ ]);
+        $tags = $api->request("/tags?sortBy=title&limit=25&where[title][like]=" . rawurlencode($params['query']), [ ]);
 
         return array_map(function ($tag) {
             return [

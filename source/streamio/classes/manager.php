@@ -424,7 +424,7 @@ class manager implements renderable, templatable {
                 if (empty($data->title)) {
                     $data->title = $data->name;
                 }
-                $nonce = uniqid();
+                $nonce = random_string(32);
                 $data->content = json_encode([
                     'name' => $data->name,
                     'title' => $data->name,

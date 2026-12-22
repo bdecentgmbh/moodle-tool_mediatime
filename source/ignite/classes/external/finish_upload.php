@@ -81,7 +81,7 @@ class finish_upload extends external_api {
         $api = new api();
 
         $result = $api->request(
-            "/videos/upload/s3/multipart/{$params['uploadid']}/complete?key={$params['key']}",
+            "/videos/upload/s3/multipart/" . rawurlencode($params['uploadid']) . "/complete?key=" . rawurlencode($params['key']),
             [
                 'parts' => $params['parts'],
             ],

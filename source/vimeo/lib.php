@@ -72,7 +72,7 @@ function mediatimesrc_vimeo_pluginfile($course, $cm, $context, $filearea, $args,
             (!$file = $fs->get_file_by_hash(sha1($fullpath)))
             || $file->is_directory()
             || ($contenthash != $file->get_contenthash())
-            || $file->get_timecreated() > $clock->time() + HOURSECS
+            || $file->get_timecreated() < $clock->time() + HOURSECS
         ) {
             return false;
         }

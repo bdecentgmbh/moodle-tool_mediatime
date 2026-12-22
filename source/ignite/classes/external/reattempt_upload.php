@@ -79,7 +79,8 @@ class reattempt_upload extends external_api {
         $api = new api();
 
         $result = $api->request(
-            "/videos/upload/s3/multipart/{$params['uploadid']}/{$params['partnumber']}?key={$params['key']}"
+            "/videos/upload/s3/multipart/" . rawurlencode($params['uploadid']) . "/"
+                . rawurlencode($params['partnumber']) . "?key=" . rawurlencode($params['key'])
         );
 
         return (array)$result;

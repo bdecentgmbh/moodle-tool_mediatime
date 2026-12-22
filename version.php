@@ -32,4 +32,5 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [405, 503];
 $plugin->dependencies = [
     'mod_videotime' => 2023011200,
+    'videotimeplugin_videojs' => 2023011200,
 ];
