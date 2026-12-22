@@ -117,7 +117,7 @@ class edit_resource extends moodleform {
             $options = ['0' => get_string('allgroups')] + $options;
         }
         $mform->insertElementBefore(
-            $mform->createElement('select', 'groupid', 'Group', $options),
+            $mform->createElement('select', 'groupid', get_string('group'), $options),
             'tags'
         );
         $mform->setDefault('groupid', !empty($this->record) ? $this->record->groupid : $group);

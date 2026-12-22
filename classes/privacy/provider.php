@@ -109,7 +109,7 @@ class provider implements
                  WHERE contextid = :contextid";
 
         $params = [
-            'contetextid' => $context->id,
+            'contextid' => $context->id,
         ];
 
         $userlist->add_from_sql('usermodified', $sql, $params);
@@ -163,6 +163,7 @@ class provider implements
         $data = [];
         $resources = $DB->get_recordset_sql($sql, $params);
         foreach ($resources as $resource) {
+            $path = array_merge([get_string('tagarea_tool_mediatime', 'tool_mediatime'), s($resource->name) . " ({$resource->id})"]);
             if ($lastctxid != $resource->contextid) {
                 if (!empty($data)) {
                     $context = \context::instance_by_id($lastctxid);
@@ -182,6 +183,11 @@ class provider implements
                 'timemodified' => transform::datetime($resource->timemodified),
                 'source' => $resource->source,
             ];
+
+            // Export associated tags.
+            $context = \context::instance_by_id($resource->contextid);
+            \core_tag\privacy\provider::export_item_tags($userid, $context, $path, 'tool_mediatime', 'tool_mediatime',
+                    $resource->id, $resource->usermodified != $userid);
         }
 
         // Write last context.

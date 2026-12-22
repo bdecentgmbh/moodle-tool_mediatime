@@ -166,7 +166,7 @@ class api {
     public function create_tags($rawtags) {
         $tags = [];
         foreach ($rawtags as $tag) {
-            if ($result = $this->request("/tags/$tag")) {
+            if ($result = $this->request("/tags/" . rawurlencode($tag))) {
                 $tags[] = $tag;
             } else if (has_capability('mediatimesrc/ignite:manage', \context_system::instance())) {
                 $result = $this->request('/tags', [

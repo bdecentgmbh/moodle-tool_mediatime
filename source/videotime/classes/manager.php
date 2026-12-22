@@ -159,6 +159,7 @@ class manager implements renderable, templatable {
                 $data->edit = $data->id;
             } else {
                 $data->id = $data->edit;
+                $data->contextid = $record->contextid;
                 $data->content = json_encode($data);
                 $DB->update_record('tool_mediatime', $data);
 

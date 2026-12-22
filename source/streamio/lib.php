@@ -69,7 +69,7 @@ function mediatimesrc_streamio_pluginfile($course, $cm, $context, $filearea, $ar
             (!$file = $fs->get_file_by_hash(sha1($fullpath)))
             || $file->is_directory()
             || ($contenthash != $file->get_contenthash())
-            || $file->get_timecreated() < $clock->time() + HOURSECS
+            || $file->get_timecreated() < $clock->time() - HOURSECS
         ) {
             return false;
         }

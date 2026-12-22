@@ -66,7 +66,7 @@ class video_search extends external_api {
         if (has_capability('mediatimesrc/ignite:viewall', $context)) {
             $api = new api($USER->id);
 
-            $videos = $api->request("/videos?sortBy=-createdAt&limit=25&where[title][like]=" . $params['query'], [ ]);
+            $videos = $api->request("/videos?sortBy=-createdAt&limit=25&where[title][like]=" . rawurlencode($params['query'], [ ]));
 
             return array_map(function ($video) {
                 return ['name' => $video->title, 'uri' => $video->id];

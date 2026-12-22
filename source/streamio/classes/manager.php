@@ -378,6 +378,8 @@ class manager implements renderable, templatable {
             return;
         }
 
+        require_capability('mediatimesrc/streamio:upload', $hook->get_context()->get_course_context());
+
         $data = new stdClass();
         $data->source = 'streamio';
         $data->timemodified = time();

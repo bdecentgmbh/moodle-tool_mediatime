@@ -36,7 +36,8 @@ $content = json_decode($record->content);
 $content->post = $_POST;
 if (
     empty($content->id)
-    && ($nonce == $content->nonce)
+    && !empty($content->nonce)
+    && hash_equals((string)$content->nonce, $nonce)
     && $videoid = clean_param(json_decode(array_keys($_POST)[0])->video_id, PARAM_ALPHANUM)
 ) {
     $api = new \mediatimesrc_streamio\api();

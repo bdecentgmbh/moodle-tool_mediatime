@@ -71,7 +71,7 @@ class category_search extends external_api {
             return [];
         }
 
-        $categories = $api->request("/categories?sortBy=title&limit=25&where[title][like]=" . $params['query'], [ ]);
+        $categories = $api->request("/categories?sortBy=title&limit=25&where[title][like]=" . rawurlencode($params['query'], [ ]));
 
         return array_map(function ($category) {
             return [

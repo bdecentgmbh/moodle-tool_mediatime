@@ -151,7 +151,7 @@ class create_token extends external_api {
         return [
             'id' => $id,
             'uploadurl' => $video['upload']['upload_link'],
-            'uri' => $video->uri,
+            'uri' => $video['uri]],
         ];
     }
 

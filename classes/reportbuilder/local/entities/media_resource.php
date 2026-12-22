@@ -100,6 +100,7 @@ class media_resource extends base {
             ->add_joins($this->get_joins())
             ->set_type(column::TYPE_TEXT)
             ->add_field("{$resourcesalias}.name")
+            ->add_callback(static fn(?string $v) => format_string((string)$v))
             ->set_is_sortable(true);
 
         // Name with link column.

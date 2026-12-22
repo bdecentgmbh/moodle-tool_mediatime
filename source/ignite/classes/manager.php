@@ -81,6 +81,12 @@ class manager implements renderable, templatable {
                 'sync' => !empty($this->record->sync),
             ]))->out(), (array)$this->record, 'GET');
             require_capability('tool/mediatime:manage', $this->context);
+            if (
+                ($delete == 2)
+                && !has_capability('mediatimesrc/ignite:upload', \context_system::instance())
+            ) {
+                require_capability('mediatimesrc/ignite:upload', $this->context);
+            }
             $this->form->set_data([
                 'contextid' => $this->context->id,
                 'delete' => $delete,
@@ -361,6 +367,8 @@ class manager implements renderable, templatable {
         if ($hook->get_instanceid()) {
             return;
         }
+
+        require_capability('mediatimesrc/ignite:upload', $hook->get_context()->get_course_context());
 
         $data = new stdClass();
         $data->source = 'ignite';
